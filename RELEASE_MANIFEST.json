@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "vp_svg_v2_model.pth",
+      "run": "vp_svg_v2",
+      "sha256": "fe7af83541fbfb5a62d5ee4181e57dcb4a7835707fe907923e10b9a6f3f0dfd8",
+      "mb": 17.0
+    }
+  ]
+}
