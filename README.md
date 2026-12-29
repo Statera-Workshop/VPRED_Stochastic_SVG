@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| SVG-LP | `prediction.world_dynamics` | self_supervised (future frames are the target) | from_scratch, S budget | pass | 0.444 | 1 / 1 |
+| SVG-LP | `prediction.world_dynamics` | self_supervised (future frames are the target) | from_scratch, S budget | pass | 0.444 | 3 / 5 |
 
 ## Method
 
@@ -27,6 +27,12 @@ Value: skill = 1 - MSE / MSE of repeating the last observed frame (higher is bet
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
 | 777 | `vp_svg_v2` | 0.444 | 0.000 | 0.000 | 2.262 -> 1.807 | pass |
+| 778 | `vp_svg_v2_s778` | 0.444 | 0.000 | 0.000 | 2.501 -> 1.810 | pass |
+| 779 | `vp_svg_v2_s779` | 0.444 | 0.000 | 0.000 | 2.219 -> 1.799 | fail(not_converging) |
+| 780 | `vp_svg_v2_s780` | 0.445 | 0.000 | 0.000 | 2.118 -> 1.802 | fail(not_converging) |
+| 781 | `vp_svg_v2_s781` | 0.443 | 0.000 | 0.000 | 2.581 -> 1.804 | pass |
+
+All 5 finished seeds: mean 0.444, range 0.443 - 0.445 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -56,6 +62,15 @@ First version: stopped improving within the first 10 % of 12,000 steps, so the l
 | 778 | `vp_svg_s778` | 0.449 | 0.000 | 0.000 | 1.905 -> 1.795 | fail(not_converging) |
 | 779 | `vp_svg_s779` | 0.450 | 0.000 | 0.000 | 1.868 -> 1.792 | fail(not_converging) |
 | 780 | `vp_svg_s780` | 0.450 | 0.000 | 0.000 | 1.857 -> 1.795 | fail(not_converging) |
+
+## Known failures - challengers welcome
+
+Not every seed passed. The failed runs are published as they are:
+
+- seed 779 (`vp_svg_v2_s779`): fail(not_converging) - last10/first10=0.811 > 0.8
+- seed 780 (`vp_svg_v2_s780`): fail(not_converging) - last10/first10=0.851 > 0.8
+
+If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
 S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the first 10 %; value >= minimum. All limits were fixed before the runs.
 
